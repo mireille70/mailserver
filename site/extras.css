@@ -1,0 +1,69 @@
+/* Dialogs, menus and messages, in the same style as the screens. Change --z to resize everything. */
+:root{--z:1}
+html{zoom:var(--z)}
+.kc-overlay{position:fixed;inset:0;z-index:30;display:flex;overflow:auto;padding:16px 10px;background:rgba(10,18,29,.64)}
+.kc-modal{width:100%;max-width:640px;margin:auto;overflow:hidden;border-radius:22px;background:var(--surface);color:var(--text);border:1px solid var(--line);box-shadow:0 32px 64px rgba(0,0,0,.35);font-family:var(--font);font-size:13px}
+.kc-modal header{position:relative;padding:16px 16px;background:#101C2C;color:#fff}
+.kc-modal header::after{content:"";position:absolute;right:0;top:0;width:32px;height:32px;background:#6FA8DC;border-bottom-left-radius:22px;clip-path:polygon(0 0,0 100%,100% 100%)}
+.kc-modal h2{margin:0;font-size:16px;font-weight:600}
+.kc-body{padding:16px 16px 8px;display:flex;flex-direction:column;gap:8px}
+.kc-modal footer{padding:10px 16px 16px;display:flex;justify-content:flex-end;gap:8px}
+.kc-field{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:500;color:var(--muted);min-width:0}
+.kc-field input,.kc-field select,.kc-field textarea{width:100%;box-sizing:border-box;min-height:30px;padding:8px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--soft);color:var(--text);font:inherit;font-size:13px}
+.kc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.kc-check{display:flex;align-items:center;gap:8px;min-height:28px;font-size:13px;cursor:pointer}
+.kc-check input,input[type=range]{accent-color:#6FA8DC}
+.kc-check input{width:18px;height:18px;margin:0}
+.kc-btn{height:30px;padding:0 12px;border:0;border-radius:12px;background:var(--soft);color:var(--text);font:inherit;font-size:13px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.kc-btn.primary{background:#6FA8DC;color:#101C2C}
+.kc-btn.dark{background:var(--btn);color:var(--btnText)}
+.kc-menu{position:fixed;z-index:40;min-width:200px;padding:8px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:0 16px 40px rgba(0,0,0,.25);display:flex;flex-direction:column;font-family:var(--font)}
+.kc-menu button{border:0;background:none;color:var(--text);font:inherit;font-size:13px;text-align:left;padding:8px 8px;border-radius:12px;cursor:pointer}
+.kc-menu button:hover{background:var(--soft)}
+.kc-toast{position:fixed;z-index:50;left:50%;top:16px;transform:translateX(-50%);max-width:90%;padding:8px 12px;border-radius:999px;background:#101C2C;color:#fff;border:1px solid #6FA8DC;font:13px var(--font)}
+.kc-table{overflow-x:auto}
+.kc-table table{width:100%;border-collapse:collapse;font-size:13px}
+.kc-table th,.kc-table td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+.kc-table th{font-size:12px;font-weight:500;color:var(--muted)}
+.kc-stack{display:flex;flex-direction:column;gap:10px}
+.kc-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.kc-muted{color:var(--muted);margin:0;font-size:13px}
+.kc-note{margin:0;padding:8px 10px;border-radius:12px;border:1px dashed #6FA8DC;font-size:12px;color:var(--muted)}
+.kc-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.kc-day{min-height:96px;padding:8px;border:0;border-radius:12px;background:var(--soft);color:var(--text);font:inherit;font-size:12px;text-align:left;display:flex;flex-direction:column;gap:4px;cursor:pointer;min-width:0}
+.kc-week.tall .kc-day{min-height:520px}
+.kc-day.today{box-shadow:inset 0 0 0 2px #6FA8DC}
+.kc-day.out{opacity:.45}
+.kc-ev{display:block;padding:4px 8px;border-radius:16px;background:#6FA8DC;color:#101C2C;font-size:12px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---- Curves: controls are pills, cards are softer ---- */
+button[style*="height: 2"],button[style*="height: 3"],button[style*="height: 4"],
+a[style*="height: 3"][style*="border-radius"],a[style*="height: 4"][style*="border-radius"],
+.kc-btn,.mc-page,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select{border-radius:999px !important}
+textarea{border-radius:18px !important}
+.mc-input,.mc-tools input,.mc-tools select,.kc-field input,.kc-field select{padding-left:14px !important}
+.kc-field input,.kc-field select{min-height:36px}
+.kc-btn{height:34px;padding:0 16px}
+
+/* ---- Dock: one height for every item, even spacing ---- */
+nav[aria-label="Main"]{gap:4px !important;padding:6px !important;border-radius:999px !important}
+nav[aria-label="Main"]>a,nav[aria-label="Main"]>button{flex:0 0 auto;box-sizing:border-box;height:40px !important;min-width:40px;border-radius:999px !important;font-size:14px !important;line-height:1;justify-content:center;gap:8px !important}
+nav[aria-label="Main"]>[aria-label]{width:40px !important;padding:0 !important}
+nav[aria-label="Main"]>a:not([aria-label]),nav[aria-label="Main"]>button:not([aria-label]){padding:0 18px !important}
+nav[aria-label="Main"] svg{width:18px;height:18px;flex:0 0 18px}
+nav[aria-label="Main"]>span{height:22px !important;margin:0 4px}
+nav[aria-label="Main"]>a:hover,nav[aria-label="Main"]>button:hover{filter:brightness(1.12)}
+
+/* ---- Quick reply and Send ---- */
+div:has(> #quick){border-radius:999px !important;padding:5px 5px 5px 18px !important}
+#quick{height:38px !important;border-radius:0 !important}
+button[data-act="quickReply"]{height:38px !important;min-width:96px;padding:0 20px !important;justify-content:center;font-size:14px !important;line-height:1;border-radius:999px !important}
+button[data-act="quickReply"] svg{width:16px;height:16px}
+
+/* ---- New message popup ---- */
+.kc-compose{position:fixed;inset:0;z-index:35;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;background:rgba(10,18,29,.64)}
+.kc-compose iframe{width:min(920px,100%);height:min(760px,100%);border:0;border-radius:28px;background:#101C2C;box-shadow:0 32px 64px rgba(0,0,0,.4)}
+
+/* the compose page uses straight underlined address fields */
+.composer input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]){border-radius:0 !important}
+.composer button{border-radius:999px !important}

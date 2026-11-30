@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KounCard Mail — New message</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="extras.css">
+<link rel="stylesheet" href="compose.css">
+</head>
+<body>
+<div class="page">
+  <main class="composer" aria-label="New message">
+    <div class="actions" role="toolbar" aria-label="Message actions">
+      <button type="button" id="send" class="act send"><svg viewBox="0 0 24 24"><path d="M4 4l17 8-17 8 3-8zM7 12h14"></path></svg>Send</button>
+      <button type="button" id="discard" class="act"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"></path></svg>Discard</button>
+      <button type="button" id="attach" class="act"><svg viewBox="0 0 24 24"><path d="M20 11l-8.5 8.5a5 5 0 01-7-7L13 4a3.5 3.5 0 015 5l-8.5 8.5a2 2 0 01-3-3L14 7"></path></svg>Attach</button>
+      <button type="button" id="signature" class="act"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 16l1-4 9-9 3 3-9 9z"></path></svg>Signature</button>
+      <button type="button" id="editorMenu" class="act"><svg viewBox="0 0 24 24"><path d="M4 18L9 5l5 13M6 14h6M15 18l2 2 4-5"></path></svg>Editor</button>
+      <button type="button" id="more" class="act" aria-label="More options">⋯</button>
+      <a class="act close" href="inbox.html" aria-label="Close and return to mail"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+    </div>
+    <input type="file" id="files" multiple hidden>
+
+    <div class="fields">
+      <button type="button" id="toggleFields" class="toggle" aria-controls="lines" aria-expanded="true"><span class="title">Message details</span><span id="summary" class="summary"></span><span class="arrow" aria-hidden="true">▾</span></button>
+      <div id="lines">
+      <div class="line">
+        <span class="label">From:</span>
+        <button type="button" id="from" class="from">Pilot test 1 (pilot1@kouncard.com) ▾</button>
+        <button type="button" id="tone" class="icon" aria-label="Switch editor background" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 1111 3a7 7 0 0010 10z"></path></svg></button>
+        <button type="button" id="popout" class="icon" aria-label="Open in a new window"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"></path></svg></button>
+      </div>
+      <div class="line"><label class="label" for="to">To:</label><input id="to" autocomplete="off"><button type="button" class="icon pick" data-for="to" aria-label="Add To from contacts"></button></div>
+      <div class="line"><label class="label" for="cc">Cc:</label><input id="cc" autocomplete="off"><button type="button" class="icon pick" data-for="cc" aria-label="Add Cc from contacts"></button></div>
+      <div class="line"><label class="label" for="bcc">Bcc:</label><input id="bcc" autocomplete="off"><button type="button" class="icon pick" data-for="bcc" aria-label="Add Bcc from contacts"></button></div>
+      <div class="line"><label class="label" for="subject">Subject:</label><input id="subject" autocomplete="off"><button type="button" id="importance" class="importance">Importance ▾</button></div>
+      </div>
+    </div>
+
+    <div class="sheet" id="sheet">
+      <div class="format" role="toolbar" aria-label="Formatting">
+        <button type="button" data-cmd="undo" aria-label="Undo">↶</button>
+        <button type="button" data-cmd="redo" aria-label="Redo">↷</button>
+        <button type="button" id="paste" aria-label="Paste"><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9zM9 5H6v15h12V5h-3"></path></svg></button>
+        <span class="sep"></span>
+        <select id="font" aria-label="Font"><option>Readex Pro</option><option>Arial</option><option>Tahoma</option><option>Georgia</option><option>Courier New</option></select>
+        <select id="size" aria-label="Font size"><option value="1">10</option><option value="2">13</option><option value="3" selected>16</option><option value="4">18</option><option value="5">24</option><option value="6">32</option></select>
+        <button type="button" data-cmd="removeFormat" aria-label="Clear formatting">A⌫</button>
+        <label class="color" title="Text color"><span>A</span><input type="color" id="color" value="#101c2c" aria-label="Text color"></label>
+        <label class="color" title="Highlight"><span>▍</span><input type="color" id="mark" value="#fff176" aria-label="Highlight color"></label>
+        <button type="button" data-cmd="bold" aria-label="Bold"><b>B</b></button>
+        <button type="button" data-cmd="italic" aria-label="Italic"><i>I</i></button>
+        <button type="button" data-cmd="underline" aria-label="Underline"><u>U</u></button>
+        <span class="sep"></span>
+        <button type="button" data-cmd="insertUnorderedList" aria-label="Bulleted list">• ≡</button>
+        <button type="button" data-cmd="insertOrderedList" aria-label="Numbered list">1. ≡</button>
+        <button type="button" id="formatMore" aria-label="More formatting">⋯</button>
+      </div>
+      <div id="editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Message body"></div>
+      <div id="attachments" class="attachments"></div>
+      <div id="status" class="status" role="status"></div>
+    </div>
+  </main>
+
+  <nav class="dock" aria-label="Main">
+    <a href="inbox.html" aria-label="Mail"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M3 7l9 6 9-6"></path></svg></a>
+    <a href="calendar.html" aria-label="Calendar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></a>
+    <a href="contacts.html" aria-label="Contacts"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"></circle><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 100-6M22 21c0-3-2-5-5-5.5"></path></svg></a>
+    <a href="preferences.html" aria-label="Preferences"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4"></path></svg></a>
+    <button type="button" id="theme" aria-label="Switch color mode"><svg viewBox="0 0 24 24"><path id="themeIcon"></path></svg></button>
+    <span class="divider"></span>
+    <a href="compose.html" class="new" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>New message</a>
+    <a href="account.html" class="me" aria-label="Pilot test 1, account">P1</a>
+    <a href="index.html" aria-label="Sign out"><svg viewBox="0 0 24 24"><path d="M12 3v9M7 6.5a8 8 0 1010 0"></path></svg></a>
+  </nav>
+</div>
+<script src="extras.js"></script>
+<script src="compose.js"></script>
+</body>
+</html>

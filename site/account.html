@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KounCard Mail — Account</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700&family=Readex+Pro:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--font:'Noto Sans',system-ui,sans-serif}
+body{-webkit-font-smoothing:antialiased;margin:0}
+</style>
+<link rel="stylesheet" href="extras.css">
+<link rel="stylesheet" href="account-panels.css">
+</head>
+<body>
+<div id="root"></div>
+<template id="screen">
+<div style="min-height: calc(100vh / var(--z)); width: 100%; box-sizing: border-box; padding: 16px; display: flex; flex-direction: column; gap: 16px; font-family: var(--font); background: {{t.bg}}; color: {{t.text}}">
+  <div style="flex: 1; display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch">
+    <main style="flex: 999 1 640px; min-width: 0; padding: 16px 24px; gap: 16px; box-sizing: border-box; border-radius: 22px; background: {{t.surface}}; display: flex; flex-direction: column">
+      <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px"><svg role="img" aria-label="KounCard" width="30" height="30" viewBox="0 0 64 64"><path d="M14 0 H46 L64 18 V50 A14 14 0 0 1 50 64 H14 A14 14 0 0 1 0 50 V14 A14 14 0 0 1 14 0 Z" fill="{{t.markBody}}"></path><path d="M46 0 V12 A6 6 0 0 0 52 18 H64 Z" fill="#6FA8DC"></path><g stroke="{{t.markK}}" stroke-width="7" stroke-linecap="round" fill="none"><line x1="21" y1="18" x2="21" y2="46"></line><line x1="22" y1="33" x2="37" y2="20"></line><line x1="27" y1="30" x2="40" y2="46"></line></g></svg><span style="margin-right: auto; font-size: 15px"><strong style="font-weight: 600">KOUNCARD</strong> Mail</span>
+        <button onClick="{{toggle}}" aria-label="{{toggleLabel}}" style="width: 30px; height: 30px; border: 0; border-radius: 12px; background: {{t.soft}}; color: {{t.text}}; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{modeIcon}}"></path></svg></button><button data-act="language" style="height: 30px; padding: 0 10px; border: 0; border-radius: 12px; background: {{t.soft}}; color: {{t.text}}; font: inherit; font-size: 13px; cursor: pointer">🇬🇧 English ▾</button><a href="#" style="color: {{t.link}}; text-decoration: none; font-size: 13px; font-weight: 500">User Settings</a><a href="#" style="color: {{t.link}}; text-decoration: none; font-size: 13px; font-weight: 500">Quarantine</a><a href="#" style="color: {{t.link}}; text-decoration: none; font-size: 13px; font-weight: 500">Apps ▾</a><span style="font-size: 13px; font-weight: 500">pilot1@kouncard.com</span><a href="index.html" aria-label="Sign out" title="Sign out" style="color: {{t.text}}; text-decoration: none; font-size: 16px">⏻</a></header>
+      <sc-if value="{{showTabs}}"><div role="tablist" aria-label="Account" style="align-self: flex-start; display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 20px; background: {{t.soft}}"><sc-for list="{{tabs}}" as="x" hint-placeholder-count="3"><button role="tab" onClick="{{x.pick}}" style="{{x.style}}">{{x.name}}</button></sc-for></div></sc-if>
+      <sc-if value="{{isOther}}"><div class="kc-stack" data-html="{{panel}}"></div></sc-if>
+      <sc-if value="{{isGeneral}}" hint-placeholder-val="{{true}}">
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px"><h1 style="margin: 0 auto 0 0; font-size: 18px; line-height: 26px; font-weight: 600; letter-spacing: -0.01em">General</h1><a href="inbox.html" style="height: 36px; padding: 0 24px; border-radius: 16px; background: #6FA8DC; color: #101C2C; text-decoration: none; font-size: 14px; font-weight: 500; display: flex; align-items: center">Webmail →</a></div>
+          <div style="position: relative; overflow: hidden; padding: 16px; border-radius: 20px; background: {{t.card}}; color: #FFFFFF; display: flex; flex-direction: column; gap: 10px">
+            <div aria-hidden="true" style="position: absolute; right: 0; top: 0; width: 36px; height: 36px; background: #6FA8DC; border-bottom-left-radius: 24px; clip-path: polygon(0 0, 0 100%, 100% 100%)"></div>
+            <span style="font-size: 12px; color: #9CC4E8">Overview</span>
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-size: 18px; font-weight: 600">20 messages</span><span style="font-size: 14px; color: #B9C2D3">195.07 KiB / 512 MiB · 0%</span></div>
+            <div role="img" aria-label="Storage used 0 percent" style="height: 8px; border-radius: 16px; background: #26384F"><div style="width: 8px; height: 8px; border-radius: 16px; background: #9CC4E8"></div></div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><span style="margin-right: 8px; font-size: 13px; font-weight: 500">Protocols</span><button aria-label="Protocol help" title="Protocols enabled for this mailbox" style="width: 22px; height: 22px; border: 0; border-radius: 20px; background: {{t.soft}}; color: {{t.text}}; cursor: pointer">?</button><span style="padding: 8px 10px; border-radius: 999px; background: #6FA8DC; color: #101C2C; font-size: 12px; font-weight: 500">IMAP ✓</span><span style="padding: 8px 10px; border-radius: 999px; background: #6FA8DC; color: #101C2C; font-size: 12px; font-weight: 500">SMTP ✓</span><span style="padding: 8px 10px; border-radius: 999px; background: #6FA8DC; color: #101C2C; font-size: 12px; font-weight: 500">Sieve ✓</span><span style="padding: 8px 10px; border-radius: 999px; background: #6FA8DC; color: #101C2C; font-size: 12px; font-weight: 500">POP3 ✓</span><span style="padding: 8px 10px; border-radius: 999px; background: #6FA8DC; color: #101C2C; font-size: 12px; font-weight: 500">ActiveSync ✓</span><span style="padding: 8px 10px; border-radius: 999px; background: #6FA8DC; color: #101C2C; font-size: 12px; font-weight: 500">CalDAV/CardDAV ✓</span></div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 10px"><div style="padding: 10px; border-radius: 16px; background: {{t.soft}}; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; color: {{t.muted}}">Apple connection profile</span><a href="#" style="color: {{t.link}}; text-decoration: none; font-size: 13px; font-weight: 500">Email [IMAP, SMTP]</a><a href="#" style="color: {{t.link}}; text-decoration: none; font-size: 13px; font-weight: 500">Email, calendars and contacts [IMAP, SMTP, Cal/CardDAV]</a></div><div style="padding: 10px; border-radius: 16px; background: {{t.soft}}; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; color: {{t.muted}}">Apple connection profile with app password</span><a href="#" style="color: {{t.link}}; text-decoration: none; font-size: 13px; font-weight: 500">Email [IMAP, SMTP]</a><a href="#" style="color: {{t.link}}; text-decoration: none; font-size: 13px; font-weight: 500">Email, calendars and contacts [IMAP, SMTP, Cal/CardDAV]</a></div></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 16px"><a href="#" style="color: {{t.link}}; text-decoration: none; font-size: 13px; font-weight: 500">Show configuration guides for email clients and smartphones</a><a href="#" style="color: {{t.link}}; text-decoration: none; font-size: 13px; font-weight: 500">Show active user sieve filter</a></div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 16px; border-top: 1px solid {{t.line}}"><h2 style="font-weight: 600; margin: 0 auto 0 0; font-size: 16px">Authentication</h2><button type="button" style="height: 32px; padding: 0 16px; border: 0; border-radius: 12px; background: {{t.soft}}; color: {{t.text}}; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">Change password</button></div>
+        </div>
+      </sc-if>
+      <span style="margin-top: auto; align-self: flex-end; font-size: 12px; color: {{t.muted}}">Version: <a href="#" style="color: {{t.link}}">2026-11</a></span>
+    </main>
+    <sc-if value="{{isGeneral}}"><aside aria-label="Seen successful connections" style="flex: 0 1 300px; min-width: 280px; padding: 16px 16px; gap: 8px; box-sizing: border-box; border-radius: 22px; background: {{t.surface}}; display: flex; flex-direction: column">
+      <h2 style="font-weight: 600; margin: 0 0 8px; font-size: 15px">Seen successful connections</h2>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 8px"><a href="#" style="color: {{t.link}}; text-decoration: none; font-size: 13px; font-weight: 500">Clear connections</a><button type="button" style="height: 32px; padding: 0 16px; border: 0; border-radius: 12px; background: {{t.soft}}; color: {{t.text}}; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">Login history ▾</button></div>
+      <sc-if value="{{showConnections}}">
+      <div style="padding: 8px 10px; border-radius: 16px; background: {{t.soft}}; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 500">81.10.49.79</span><span style="font-size: 12px; color: {{t.muted}}">IMAP · 11/25/2026, 05:19:14 PM</span><a href="#" style="color: {{t.link}}; text-decoration: none; font-size: 13px; font-weight: 500">App password: outlook</a></div>
+      <div style="padding: 8px 10px; border-radius: 16px; background: {{t.soft}}; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 500">Web/EAS/Internal (172.22.1.248)</span><span style="font-size: 12px; color: {{t.muted}}">SOGO · 11/25/2026, 05:18:33 PM</span></div>
+      <div style="padding: 8px 10px; border-radius: 16px; background: {{t.soft}}; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 500">81.10.49.78</span><span style="font-size: 12px; color: {{t.muted}}">MAILCOWUI · 11/25/2026, 05:18:32 PM</span></div>
+      <div style="padding: 8px 10px; border-radius: 16px; background: {{t.soft}}; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 500">196.202.19.44</span><span style="font-size: 12px; color: {{t.muted}}">IMAP · 11/25/2026, 04:49:11 PM</span><a href="#" style="color: {{t.link}}; text-decoration: none; font-size: 13px; font-weight: 500">App password: outlook</a></div>
+      <div style="padding: 8px 10px; border-radius: 16px; background: {{t.soft}}; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 500">81.10.49.79</span><span style="font-size: 12px; color: {{t.muted}}">SMTP · 11/25/2026, 01:55:11 PM</span><a href="#" style="color: {{t.link}}; text-decoration: none; font-size: 13px; font-weight: 500">App password: outlook</a></div>
+      <div style="padding: 8px 10px; border-radius: 16px; background: {{t.soft}}; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 500">196.202.19.44</span><span style="font-size: 12px; color: {{t.muted}}">[details cut off in the screenshot]</span></div>
+      </sc-if>
+      <sc-if value="{{cleared}}"><span style="font-size: 13px; color: {{t.muted}}">No connections.</span></sc-if>
+    </aside></sc-if>
+  </div>
+
+  <!-- Dock -->
+  <nav aria-label="Main" style="position: sticky; bottom: 16px; z-index: 10; align-self: center; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; padding: 8px; border-radius: 26px; background: {{t.dock}}; border: 1px solid {{t.dockLine}}; box-shadow: {{t.shadow}}">
+    <a href="inbox.html" aria-label="Mail" style="width: 36px; height: 36px; border-radius: 56px; color: #B9C2D3; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M3 7l9 6 9-6"></path></svg></a>
+    <a href="calendar.html" aria-label="Calendar" style="width: 36px; height: 36px; border-radius: 56px; color: #B9C2D3; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></a>
+    <a href="contacts.html" aria-label="Contacts" style="width: 36px; height: 36px; border-radius: 56px; color: #B9C2D3; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="4"></circle><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 100-6M22 21c0-3-2-5-5-5.5"></path></svg></a>
+    <a href="preferences.html" aria-label="Preferences" style="width: 36px; height: 36px; border-radius: 56px; color: #B9C2D3; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4"></path></svg></a>
+    <button onClick="{{toggle}}" aria-label="{{toggleLabel}}" style="width: 36px; height: 36px; border-radius: 56px; border: 0; background: transparent; color: #B9C2D3; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{modeIcon}}"></path></svg></button>
+    <span style="width: 1px; height: 26px; background: #26384F"></span>
+    <button data-act="compose" style="height: 36px; padding: 0 16px; border-radius: 999px; border: 0; background: #6FA8DC; color: #101C2C; font: inherit; font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 8px; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>New message</button>
+    <a href="account.html" aria-label="Pilot test 1, account" style="width: 36px; height: 36px; border-radius: 56px; background: #FFFFFF; color: #101C2C; text-decoration: none; font-size: 13px; font-weight: 500; display: flex; align-items: center; justify-content: center">P1</a>
+    <a href="index.html" aria-label="Sign out" style="width: 36px; height: 36px; border-radius: 56px; color: #B9C2D3; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v9M7 6.5a8 8 0 1010 0"></path></svg></a>
+  </nav>
+</div>
+</template>
+<script src="app.js"></script>
+<script src="extras.js"></script>
+<script src="account-panels.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { dark: null, tab: 'Mailbox', cleared: false }; }
+  afterRender(root) { mcAfter(root); }
+  componentDidMount() {
+    mcActions(this);
+    ACTIONS.language = el => menu(el, [['English', () => {}], ['العربية']]);
+    Object.assign(ACTIONS, {
+      'User Settings': () => this.setState({ tab: 'Mailbox' }), Quarantine: () => this.setState({ tab: 'Quarantine' }),
+      'Apps ▾': el => menu(el, [['Webmail', () => location.href = 'inbox.html'], ['Calendar', () => location.href = 'calendar.html'], ['Contacts', () => location.href = 'contacts.html']]),
+      'Clear connections': () => this.setState({ cleared: true }),
+      'Login history ▾': el => menu(el, [['Last 7 days'], ['Last 30 days'], ['All']]),
+      'App password: outlook': () => this.setState({ tab: 'App passwords' }),
+      'Protocol help': () => toast('Protocols enabled for this mailbox.'),
+      'Change password': () => dialog('Change password', kcInput('Current password', '', '', 'password') + kcInput('New password', '', '', 'password') + kcInput('Confirm new password', '', '', 'password')),
+      'Show configuration guides for email clients and smartphones': () => dialog('Configuration guides', kcTable(['Service', 'Server', 'Port', 'Security'], [['IMAP', 'mail.kouncard.com', '993', 'SSL/TLS'], ['SMTP', 'mail.kouncard.com', '465', 'SSL/TLS'], ['POP3', 'mail.kouncard.com', '995', 'SSL/TLS']]) + '<p class="kc-note">Standard ports shown as an example. Confirm them on the server.</p>', [['Close']]),
+      'Show active user sieve filter': () => dialog('Active user sieve filter', '<p class="kc-muted">No active user filter.</p>', [['Close']])
+    });
+  }
+  renderVals() {
+    const s = this.state;
+    const dark = s.dark ?? this.props.dark ?? false;
+    const t = dark
+      ? { bg: '#0A121D', surface: '#101C2C', soft: '#19283C', line: '#26384F', text: '#FFFFFF', muted: '#A9B4C7', btn: '#6FA8DC', btnText: '#101C2C', now: '#9CC4E8', evBg: '#19283C', evText: '#FFFFFF', evHot: '#2C5578', evHotText: '#FFFFFF', dayOn: '#2C5578', dayOnText: '#FFFFFF', dayOnSub: '#E3EEF8', card: '#19283C', dock: '#19283C', dockLine: '#26384F', shadow: '0 24px 48px rgba(0,0,0,0.45)', markBody: '#FFFFFF', markK: '#101C2C' }
+      : { bg: '#EEF4FA', surface: '#FFFFFF', soft: '#EEF4FA', line: '#DCE5EF', text: '#101C2C', muted: '#5B6475', btn: '#101C2C', btnText: '#9CC4E8', now: '#3D7FB5', evBg: '#E1EDF8', evText: '#101C2C', evHot: '#6FA8DC', evHotText: '#101C2C', dayOn: '#101C2C', dayOnText: '#FFFFFF', dayOnSub: '#9CC4E8', card: '#101C2C', dock: '#101C2C', dockLine: '#101C2C', shadow: '0 24px 48px rgba(16,28,44,0.18)', markBody: '#101C2C', markK: '#FFFFFF' };
+    const tab = s.tab;
+    const tabs = ['Mailbox', 'Spam email aliases', 'Spam filter', 'App passwords', 'Pushover API'].map(name => ({ name: name === 'Mailbox' ? 'Mailbox ▾' : name, pick: () => this.setState({ tab: name }), style: `height: 28px; padding: 0 12px; border: 0; border-radius: 999px; font: inherit; font-size: 13px; cursor: pointer; font-weight: ${name === tab ? 500 : 400}; background: ${name === tab ? t.btn : 'transparent'}; color: ${name === tab ? t.btnText : t.muted}` }));
+    t.link = dark ? '#9CC4E8' : '#2F6691';
+    const panel = MC_PANELS[tab] ? MC_PANELS[tab]() : '';
+    return {
+      t, tabs, tab, panel, showTabs: tab !== 'Quarantine', cleared: s.cleared, showConnections: !s.cleared, isGeneral: tab === 'Mailbox', isOther: tab !== 'Mailbox',
+      modeIcon: dark ? 'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4' : 'M21 13A9 9 0 1111 3a7 7 0 0010 10z',
+      toggleLabel: dark ? 'Switch to light mode' : 'Switch to dark mode', toggle: () => this.setState({ dark: !dark })
+    };
+  }
+}
+startScreen(Component, {"dark":false});
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "name": "Asus Cards",
+  "nameArabic": "أسس كارد",
+  "domain": "asuscards.com",
+  "primary": "#182039",
+  "accent": "#00BFFE",
+  "font": "Roboto",
+  "logo": "logo.png",
+  "logoBackground": "white",
+  "background": [
+    "#F2F9FF",
+    "#F1F1F1"
+  ],
+  "surface": [
+    "#DDEBF9",
+    "#E2E2E4"
+  ],
+  "current": [
+    "#FFFFFF",
+    "#FFFFFF"
+  ],
+  "action": [
+    "#2789EE",
+    "#002BC5"
+  ],
+  "badge": [
+    "#D6E9FC",
+    "#002BC5"
+  ],
+  "corner": "#002BC5"
+}

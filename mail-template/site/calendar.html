@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KounCard Mail — Calendar day</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700&family=Readex+Pro:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--font:'Fira Sans',system-ui,sans-serif}
+body{-webkit-font-smoothing:antialiased;margin:0}
+</style>
+<link rel="stylesheet" href="extras.css">
+</head>
+<body>
+<div id="root"></div>
+<template id="screen">
+<div style="position: relative; min-height: calc(100vh / var(--z)); width: 100%; box-sizing: border-box; padding: 16px; display: flex; flex-direction: column; gap: 16px; font-family: var(--font); background: {{t.bg}}; color: {{t.text}}">
+  <div style="flex: 1; display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch">
+
+    <!-- Left: days -->
+    <nav aria-label="Days this week" style="flex: 0 1 260px; min-width: 220px; box-sizing: border-box; padding: 16px 10px; border-radius: 22px; background: {{t.surface}}; display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; align-items: center; gap: 10px; padding: 0 8px 10px">
+        <svg role="img" aria-label="KounCard" width="30" height="30" viewBox="0 0 64 64"><path d="M14 0 H46 L64 18 V50 A14 14 0 0 1 50 64 H14 A14 14 0 0 1 0 50 V14 A14 14 0 0 1 14 0 Z" fill="{{t.markBody}}"></path><path d="M46 0 V12 A6 6 0 0 0 52 18 H64 Z" fill="#6FA8DC"></path><g stroke="{{t.markK}}" stroke-width="7" stroke-linecap="round" fill="none"><line x1="21" y1="18" x2="21" y2="46"></line><line x1="22" y1="33" x2="37" y2="20"></line><line x1="27" y1="30" x2="40" y2="46"></line></g></svg>
+        <span style="display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 600">Week 48</span><span style="font-size: 12px; color: {{t.muted}}">23 – 29 Nov 2026</span></span>
+      </div>
+      <sc-for list="{{week}}" as="d" hint-placeholder-count="7">
+        <button onClick="{{d.pick}}" aria-pressed="{{d.pressed}}" style="{{d.style}}">
+          <span style="{{d.numStyle}}">{{d.n}}</span>
+          <span style="flex: 1; display: flex; flex-direction: column; text-align: left"><span style="font-size: 14px; font-weight: 500">{{d.label}}</span><span style="{{d.subStyle}}">{{d.count}}</span></span>
+        </button>
+      </sc-for>
+    </nav>
+
+    <!-- Center: timeline -->
+    <section aria-label="Day timeline" style="flex: 999 1 520px; min-width: 0; box-sizing: border-box; padding: 16px 16px 16px; border-radius: 22px; background: {{t.surface}}; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px">
+        <h1 style="margin: 0 auto 0 0; font-size: 18px; line-height: 26px; font-weight: 600; letter-spacing: -0.01em">{{dayTitle}}</h1>
+        <button data-act="newEvent" style="height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: #6FA8DC; color: #101C2C; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">+ New event</button>
+        <button aria-label="Print" style="height: 32px; padding: 0 10px; border: 0; border-radius: 999px; background: {{t.soft}}; color: {{t.text}}; font: inherit; font-size: 13px; cursor: pointer">Print</button>
+        <div role="group" aria-label="View" style="display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: {{t.soft}}">
+          <sc-for list="{{views}}" as="v"><button onClick="{{v.pick}}" style="{{v.style}}">{{v.name}}</button></sc-for>
+        </div>
+      </div>
+      <sc-if value="{{notDay}}"><div data-html="{{gridHtml}}"></div></sc-if>
+      <sc-if value="{{isDay}}"><div style="position: relative; display: flex">
+        <div style="flex: 0 0 64px; display: flex; flex-direction: column">
+          <sc-for list="{{hours}}" as="h" hint-placeholder-count="12"><span style="height: 40px; font-size: 12px; color: {{t.muted}}; transform: translateY(-8px)">{{h}}</span></sc-for>
+        </div>
+        <div style="{{trackStyle}}">
+          <sc-if value="{{empty}}" hint-placeholder-val="{{false}}"><span style="position: absolute; left: 16px; top: 16px; font-size: 14px; color: {{t.muted}}">No events — a free day.</span></sc-if>
+          <sc-for list="{{events}}" as="e" hint-placeholder-count="2">
+            <button onClick="{{e.pick}}" style="{{e.style}}"><span style="font-size: 14px; font-weight: 500">{{e.title}}</span><span style="font-size: 12px; opacity: 0.85">{{e.time}} · {{e.cal}}</span></button>
+          </sc-for>
+          <sc-if value="{{isToday}}" hint-placeholder-val="{{false}}"><div style="position: absolute; left: 0; right: 0; top: {{nowTop}}px; height: 2px; background: {{t.now}}"><span style="position: absolute; left: -6px; top: -5px; width: 12px; height: 12px; border-radius: 12px; background: {{t.now}}"></span></div></sc-if>
+        </div>
+      </div></sc-if>
+    </section>
+
+    <!-- Right: detail -->
+    <aside style="flex: 0 1 250px; min-width: 260px; display: flex; flex-direction: column; gap: 10px">
+      <div style="position: relative; overflow: hidden; padding: 16px 16px 16px; border-radius: 22px; background: {{t.card}}; color: #FFFFFF; display: flex; flex-direction: column; gap: 10px">
+        <div aria-hidden="true" style="position: absolute; right: 0; top: 0; width: 44px; height: 44px; background: #6FA8DC; border-bottom-left-radius: 18px; clip-path: polygon(0 0, 0 100%, 100% 100%)"></div>
+        <span style="font-size: 12px; color: #B9C2D3">Selected event</span>
+        <span style="font-size: 17px; line-height: 24px; font-weight: 600">{{cur.title}}</span>
+        <span style="font-size: 14px; color: #9CC4E8">{{cur.time}}</span>
+        <span style="font-size: 13px; color: #B9C2D3">{{cur.cal}}</span>
+        <div style="display: flex; gap: 8px">
+          <button style="flex: 1; height: 32px; border: 0; border-radius: 12px; background: #6FA8DC; color: #101C2C; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">Open</button>
+          <button style="flex: 1; height: 32px; border: 0; border-radius: 12px; background: #26384F; color: #FFFFFF; font: inherit; font-size: 13px; cursor: pointer">Email guests</button>
+        </div>
+      </div>
+      <div style="padding: 16px; border-radius: 22px; background: {{t.surface}}; display: flex; flex-direction: column; gap: 4px">
+        <span style="padding-bottom: 8px; font-size: 12px; color: {{t.muted}}">Calendars</span>
+        <sc-for list="{{calendars}}" as="c"><button onClick="{{c.toggle}}" aria-pressed="{{c.pressed}}" style="height: 30px; display: flex; align-items: center; gap: 10px; border: 0; background: transparent; color: {{t.text}}; font: inherit; font-size: 14px; cursor: pointer; text-align: left; padding: 0"><span style="{{c.box}}">{{c.mark}}</span>{{c.name}}</button></sc-for>
+        <button data-act="newCalendar" style="height: 28px; border: 0; background: transparent; color: {{t.muted}}; font: inherit; font-size: 12px; text-align: left; cursor: pointer; padding: 0">+ New calendar</button>
+        <button data-act="subscribe" style="height: 28px; border: 0; background: transparent; color: {{t.muted}}; font: inherit; font-size: 12px; text-align: left; cursor: pointer; padding: 0">+ Subscriptions</button>
+        <button data-act="webCalendar" style="height: 28px; border: 0; background: transparent; color: {{t.muted}}; font: inherit; font-size: 12px; text-align: left; cursor: pointer; padding: 0">+ Web Calendars</button>
+        <input aria-label="Filter events" data-model="filter" placeholder="Filter" style="height: 30px; box-sizing: border-box; padding: 0 10px; border-radius: 12px; border: 0; background: {{t.soft}}; color: {{t.text}}; font: inherit; font-size: 13px">
+      </div>
+      <div style="padding: 16px; border-radius: 22px; background: {{t.surface}}; display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 12px; color: {{t.muted}}">Tasks</span>
+        <sc-if value="{{noTasks}}"><span style="font-size: 13px; color: {{t.muted}}">No tasks</span></sc-if>
+        <sc-for list="{{tasks}}" as="k"><button onClick="{{k.toggle}}" style="{{k.style}}"><span>{{k.mark}} {{k.title}}</span><span style="color: {{t.muted}}">{{k.date}}</span></button></sc-for>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Dock -->
+  <nav aria-label="Main" style="position: sticky; bottom: 16px; z-index: 10; align-self: center; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; padding: 8px; border-radius: 26px; background: {{t.dock}}; border: 1px solid {{t.dockLine}}; box-shadow: {{t.shadow}}">
+    <a href="inbox.html" aria-label="Mail" style="width: 36px; height: 36px; border-radius: 56px; color: #B9C2D3; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M3 7l9 6 9-6"></path></svg></a>
+    <a href="calendar.html" style="height: 36px; padding: 0 16px; border-radius: 999px; background: #FFFFFF; color: #101C2C; text-decoration: none; font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Calendar</a>
+    <a href="contacts.html" aria-label="Contacts" style="width: 36px; height: 36px; border-radius: 56px; color: #B9C2D3; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="4"></circle><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 100-6M22 21c0-3-2-5-5-5.5"></path></svg></a>
+    <a href="preferences.html" aria-label="Preferences" style="width: 36px; height: 36px; border-radius: 56px; color: #B9C2D3; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4"></path></svg></a>
+    <button onClick="{{toggle}}" aria-label="{{toggleLabel}}" style="width: 36px; height: 36px; border-radius: 56px; border: 0; background: transparent; color: #B9C2D3; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{modeIcon}}"></path></svg></button>
+    <span style="width: 1px; height: 26px; background: #26384F"></span>
+    <button onClick="{{openTask}}" style="height: 36px; padding: 0 16px; border-radius: 999px; border: 0; background: #6FA8DC; color: #101C2C; font: inherit; font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 8px; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>New task</button>
+    <a href="account.html" aria-label="Pilot test 1, account" style="width: 36px; height: 36px; border-radius: 56px; background: #FFFFFF; color: #101C2C; text-decoration: none; font-size: 13px; font-weight: 500; display: flex; align-items: center; justify-content: center">P1</a>
+    <a href="index.html" aria-label="Sign out" style="width: 36px; height: 36px; border-radius: 56px; color: #B9C2D3; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v9M7 6.5a8 8 0 1010 0"></path></svg></a>
+  </nav>
+  <sc-if value="{{showTask}}" hint-placeholder-val="{{false}}">
+    <div style="position: absolute; z-index: 20; left: 0; top: 0; right: 0; bottom: 0; display: flex; align-items: flex-start; justify-content: center; padding: 32px 10px; box-sizing: border-box; background: rgba(10,18,29,0.64)">
+      <form role="dialog" aria-label="New task" style="width: 100%; max-width: 760px; overflow: hidden; border-radius: 22px; background: {{t.surface}}; color: {{t.text}}; border: 1px solid {{t.line}}; box-shadow: 0 32px 64px rgba(0,0,0,0.35)">
+        <div style="position: relative; padding: 16px 24px; background: #101C2C; color: #FFFFFF; display: flex; flex-direction: column; gap: 8px">
+          <div aria-hidden="true" style="position: absolute; right: 0; top: 0; width: 44px; height: 44px; background: #6FA8DC; border-bottom-left-radius: 18px; clip-path: polygon(0 0, 0 100%, 100% 100%)"></div>
+          <label for="task-title" style="font-size: 12px; color: #9CC4E8">New task · Title *</label>
+          <input id="task-title" required placeholder="What needs to be done?" style="width: 100%; height: 32px; border: 0; border-bottom: 2px solid #6FA8DC; background: transparent; color: #FFFFFF; font: inherit; font-size: 18px; font-weight: 600">
+        </div>
+        <div style="padding: 16px 24px; display: flex; flex-direction: column; gap: 10px">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px"><label style="display: flex; flex-direction: column; gap: 8px; font-size: 12px; font-weight: 500; color: {{t.muted}}">Location<input placeholder="Add a location" style="height: 32px; box-sizing: border-box; padding: 0 10px; border-radius: 12px; border: 1.5px solid {{t.line}}; background: {{t.soft}}; color: {{t.text}}; font: inherit; font-size: 14px; width: 100%"></label><label style="display: flex; flex-direction: column; gap: 8px; font-size: 12px; font-weight: 500; color: {{t.muted}}">Calendar<select style="height: 32px; box-sizing: border-box; padding: 0 10px; border-radius: 12px; border: 1.5px solid {{t.line}}; background: {{t.soft}}; color: {{t.text}}; font: inherit; font-size: 14px; width: 100%"><option>Personal Calendar</option></select></label></div>
+          <label style="display: flex; flex-direction: column; gap: 8px; font-size: 12px; font-weight: 500; color: {{t.muted}}">Description<input placeholder="Add a description" style="height: 32px; box-sizing: border-box; padding: 0 10px; border-radius: 12px; border: 1.5px solid {{t.line}}; background: {{t.soft}}; color: {{t.text}}; font: inherit; font-size: 14px; width: 100%"></label>
+          <label style="display: flex; flex-direction: column; gap: 8px; font-size: 12px; font-weight: 500; color: {{t.muted}}">Category<input placeholder="Add a category" style="height: 32px; box-sizing: border-box; padding: 0 10px; border-radius: 12px; border: 1.5px solid {{t.line}}; background: {{t.soft}}; color: {{t.text}}; font: inherit; font-size: 14px; width: 100%"></label>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; align-items: end">
+            <div role="radiogroup" aria-label="Classification" style="display: flex; flex-wrap: wrap; gap: 16px"><label style="min-height: 30px; display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer"><input type="radio" name="class" checked style="width: 16px; height: 16px; margin: 0; accent-color: #6FA8DC">Public</label><label style="min-height: 30px; display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer"><input type="radio" name="class"  style="width: 16px; height: 16px; margin: 0; accent-color: #6FA8DC">Confidential</label><label style="min-height: 30px; display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer"><input type="radio" name="class"  style="width: 16px; height: 16px; margin: 0; accent-color: #6FA8DC">Private</label></div>
+            <label style="display: flex; flex-direction: column; gap: 8px; font-size: 12px; font-weight: 500; color: {{t.muted}}">Priority<input type="range" min="0" max="9" value="0" style="width: 100%; height: 30px; margin: 0; accent-color: #6FA8DC"></label>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px"><button type="button" style="height: 30px; padding: 0 10px; border: 1.5px dashed {{t.line}}; border-radius: 12px; background: transparent; color: {{t.text}}; font: inherit; font-size: 13px; cursor: pointer">+ Attach</button><input type="date" name="from" aria-label="Add From" title="Add From" style="height: 30px; padding: 0 8px; border-radius: 12px; border: 1.5px dashed {{t.line}}; background: transparent; color: {{t.text}}; font: inherit"><input type="date" name="due" aria-label="Add Due" title="Add Due" style="height: 30px; padding: 0 8px; border-radius: 12px; border: 1.5px dashed {{t.line}}; background: transparent; color: {{t.text}}; font: inherit"></div>
+          <label style="display: flex; flex-direction: column; gap: 8px; font-size: 12px; font-weight: 500; color: {{t.muted}}">Status<select style="height: 32px; box-sizing: border-box; padding: 0 10px; border-radius: 12px; border: 1.5px solid {{t.line}}; background: {{t.soft}}; color: {{t.text}}; font: inherit; font-size: 14px; width: 100%"><option>Not specified</option><option>Needs action</option><option>In progress</option><option>Completed</option><option>Cancelled</option></select></label>
+          <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px">
+            <button type="button" onClick="{{closeTask}}" style="height: 32px; padding: 0 16px; border: 0; border-radius: 12px; background: transparent; color: {{t.text}}; font: inherit; font-size: 14px; cursor: pointer">Cancel</button>
+            <button type="reset" style="height: 32px; padding: 0 16px; border: 0; border-radius: 12px; background: {{t.soft}}; color: {{t.text}}; font: inherit; font-size: 14px; cursor: pointer">Reset</button>
+            <button type="button" style="height: 32px; padding: 0 16px; border: 0; border-radius: 12px; background: #6FA8DC; color: #101C2C; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer" data-act="saveTask">Save</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </sc-if>
+</div>
+</template>
+<script src="app.js"></script>
+<script src="extras.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { dark: null, task: null, day: 2, ev: 1, now: new Date(), view: 'Day', hidden: [], filter: '' };
+    this.data = store.get('calendar', { events: [], tasks: [], calendars: ['Personal Calendar', 'KOON Calendar Pilot'] }); }
+  save() { store.set('calendar', this.data); this.render(); }
+  afterRender(root) {
+    const f = root.querySelector('[data-model="filter"]'); f.value = this.state.filter; f.oninput = () => this.setState({ filter: f.value, ev: 0 });
+    root.querySelectorAll('[data-day]').forEach(b => b.onclick = () => { const d = +b.dataset.day; if (d >= 23 && d <= 29) this.setState({ day: d - 23, ev: 0, view: 'Day' }); else this.newEvent(d); });
+  }
+  newEvent(date) {
+    dialog('New event', kcInput('Title', 'title') + '<div class="kc-grid">' + kcInput('Location', 'location') + kcSelect('Calendar', this.data.calendars.map(esc), 'cal') + '</div>' + kcInput('Description', 'description') +
+      '<div class="kc-grid">' + kcInput('Date', 'date', '2026-11-' + String(date || 23 + this.state.day).padStart(2, '0'), 'date') + kcInput('From', 'start', '09:00', 'time') + kcInput('To', 'end', '10:00', 'time') + '</div>' +
+      kcInput('Invite attendees', 'guests', '', 'email', 'name@kouncard.com') + '<div class="kc-grid">' + kcSelect('Repeat', ['Never', 'Daily', 'Weekly', 'Monthly', 'Yearly']) + kcSelect('Reminder', ['No reminder', '5 minutes before', '15 minutes before', '1 hour before', '1 day before']) + kcSelect('Classification', ['Public', 'Confidential', 'Private']) + '</div>',
+      [['Cancel'], ['Save', 'primary', d => {
+        if (!d.title.trim() || !d.date) { toast('Add a title and a date.'); return false; }
+        const hour = t => { const [h, m] = (t || '09:00').split(':').map(Number); return h + (m >= 30 ? 0.5 : 0); };
+        this.data.events.push({ date: d.date, title: d.title, start: hour(d.start), end: Math.max(hour(d.end), hour(d.start) + 0.5), cal: d.cal }); this.save(); toast('Event saved in this browser.');
+      }]]);
+  }
+  componentDidMount() {
+    this.timer = setInterval(() => this.setState({ now: new Date() }), 60000);
+    const addCal = (title, label) => dialog(title, kcInput(label, 'name'), [['Cancel'], ['Add', 'primary', d => { if (!d.name.trim()) return false; this.data.calendars.push(d.name.trim()); this.save(); }]]);
+    Object.assign(ACTIONS, {
+      newEvent: () => this.newEvent(), Print: () => print(),
+      newCalendar: () => addCal('New calendar', 'Name'), subscribe: () => addCal('Subscribe to a calendar', 'User or calendar name'), webCalendar: () => addCal('Add a web calendar', 'Calendar address (URL)'),
+      '+ Attach': () => demo('Attach'),
+      saveTask: el => { const f = el.closest('form'); const title = f.querySelector('#task-title').value.trim(); if (!title) return toast('A task needs a title.'); this.data.tasks.push({ title, date: f.querySelector('[name=due]').value, done: false }); this.state.task = false; this.save(); toast('Task saved in this browser.'); },
+      Open: () => { const c = this.selected; if (c) dialog(c.title, '<p class="kc-muted">' + esc(c.time) + '<br>' + esc(c.cal) + '</p>', [['Close']]); },
+      'Email guests': () => compose({ subject: this.selected ? this.selected.title : '' })
+    });
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  renderVals() {
+    const s = this.state;
+    const dark = s.dark ?? this.props.dark ?? false;
+    const t = dark
+      ? { bg: '#0A121D', surface: '#101C2C', soft: '#19283C', line: '#26384F', text: '#FFFFFF', muted: '#A9B4C7', btn: '#6FA8DC', btnText: '#101C2C', now: '#9CC4E8', evBg: '#19283C', evText: '#FFFFFF', evHot: '#2C5578', evHotText: '#FFFFFF', dayOn: '#2C5578', dayOnText: '#FFFFFF', dayOnSub: '#E3EEF8', card: '#19283C', dock: '#19283C', dockLine: '#26384F', shadow: '0 24px 48px rgba(0,0,0,0.45)', markBody: '#FFFFFF', markK: '#101C2C' }
+      : { bg: '#EEF4FA', surface: '#FFFFFF', soft: '#EEF4FA', line: '#DCE5EF', text: '#101C2C', muted: '#5B6475', btn: '#101C2C', btnText: '#9CC4E8', now: '#3D7FB5', evBg: '#E1EDF8', evText: '#101C2C', evHot: '#6FA8DC', evHotText: '#101C2C', dayOn: '#101C2C', dayOnText: '#FFFFFF', dayOnSub: '#9CC4E8', card: '#101C2C', dock: '#101C2C', dockLine: '#101C2C', shadow: '0 24px 48px rgba(16,28,44,0.18)', markBody: '#101C2C', markK: '#FFFFFF' };
+    const H = 40, start = 8;
+    const hours = []; for (let h = start; h < 20; h++) hours.push(String(h).padStart(2, '0') + ':00');
+    const ev = {
+      0: [['Daily stand-up', 9, 9.5, 'KOON Calendar Pilot']],
+      1: [['Daily stand-up', 9, 9.5, 'KOON Calendar Pilot'], ['Pilot feedback session', 15, 16, 'Personal Calendar']],
+      2: [['Daily stand-up', 9, 9.5, 'KOON Calendar Pilot'], ['SMTP relay review', 14, 15.5, 'Personal Calendar']],
+      3: [['KOON Calendar Pilot Test', 10, 11.5, 'KOON Calendar Pilot']],
+      4: [['Shared contacts rollout', 11, 12, 'Personal Calendar']]
+    };
+    for (const e of this.data.events) { const [y, m, d] = e.date.split('-').map(Number); if (y === 2026 && m === 11) (ev[d - 23] = ev[d - 23] || []).push([e.title, e.start, e.end, e.cal]); }
+    const q = s.filter.toLowerCase();
+    for (const k of Object.keys(ev)) ev[k] = ev[k].filter(x => !s.hidden.includes(x[3]) && x[0].toLowerCase().includes(q));
+    const cell = (d, out) => '<button type="button" class="kc-day' + (d === 25 && !out ? ' today' : '') + (out ? ' out' : '') + '"' + (out ? '' : ' data-day="' + d + '"') + '><b style="font-weight:500">' + d + '</b>' + (out ? '' : (ev[d - 23] || []).map(x => '<span class="kc-ev">' + esc(x[0]) + '</span>').join('')) + '</button>';
+    const names = n => '<div class="kc-week">' + ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].slice(0, n).map(x => '<span class="kc-muted">' + x + '</span>').join('') + '</div>';
+    let gridHtml = '';
+    if (s.view === 'Week') gridHtml = names(7) + '<div class="kc-week tall">' + [23, 24, 25, 26, 27, 28, 29].map(d => cell(d)).join('') + '</div>';
+    if (s.view === 'Month') {
+      // November 2026 starts on a Sunday and has 30 days
+      const days = [[26, 1], [27, 1], [28, 1], [29, 1], [30, 1], [31, 1], ...Array.from({ length: 30 }, (_, i) => [i + 1]), ...[1, 2, 3, 4, 5, 6].map(d => [d, 1])];
+      gridHtml = names(7) + '<div class="kc-week">' + days.map(([d, out]) => cell(d, out)).join('') + '</div>';
+    }
+    const fmt = (x) => String(Math.floor(x)).padStart(2, '0') + ':' + (x % 1 ? '30' : '00');
+    const labels = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+    const week = labels.map((l, i) => {
+      const on = i === s.day, n = (ev[i] || []).length;
+      return {
+        n: 23 + i, label: i === 2 ? 'Today' : l, count: n ? n + (n > 1 ? ' events' : ' event') : 'Free', pressed: on ? 'true' : 'false',
+        style: `width: 100%; min-height: 44px; padding: 8px 8px; border: 0; border-radius: 16px; font: inherit; cursor: pointer; display: flex; align-items: center; gap: 10px; background: ${on ? t.dayOn : 'transparent'}; color: ${on ? t.dayOnText : t.text}`,
+        numStyle: `width: 30px; height: 30px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; background: ${on ? 'rgba(255,255,255,0.12)' : t.soft}`,
+        subStyle: `font-size: 12px; color: ${on ? t.dayOnSub : t.muted}`,
+        pick: () => this.setState({ day: i, ev: 0 })
+      };
+    });
+    const list = ev[s.day] || [];
+    const events = list.map(([title, a, b, cal], j) => {
+      const on = j === s.ev;
+      return {
+        title, cal, time: fmt(a) + ' – ' + fmt(b),
+        style: `position: absolute; left: 8px; right: 8px; top: ${(a - start) * H + 2}px; height: ${Math.max((b - a) * H - 4, 36)}px; box-sizing: border-box; padding: 0 10px; overflow: hidden; line-height: 17px; border: 0; border-radius: 16px; font: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; justify-content: center; gap: 0; background: ${on ? t.evHot : t.evBg}; color: ${on ? t.evHotText : t.evText}`,
+        pick: () => this.setState({ ev: j })
+      };
+    });
+    const pe = list[s.ev] || list[0];
+    this.selected = pe ? { title: pe[0], time: fmt(pe[1]) + ' – ' + fmt(pe[2]), cal: pe[3] } : null;
+    const nh = s.now.getHours() + s.now.getMinutes() / 60;
+    return {
+      showTask: s.task ?? this.props.task ?? false, openTask: () => this.setState({ task: true }), closeTask: () => this.setState({ task: false }),
+      t, hours, week, events, empty: list.length === 0, gridHtml, isDay: s.view === 'Day', notDay: s.view !== 'Day',
+      views: ['Day', 'Week', 'Month'].map(name => ({ name, pick: () => this.setState({ view: name }), style: `height: 28px; padding: 0 10px; border: 0; border-radius: 999px; font: inherit; font-size: 13px; cursor: pointer; background: ${s.view === name ? t.btn : 'transparent'}; color: ${s.view === name ? t.btnText : t.muted}; font-weight: ${s.view === name ? 500 : 400}` })),
+      calendars: this.data.calendars.map(name => { const on = !s.hidden.includes(name); return { name, pressed: on ? 'true' : 'false', mark: on ? '✓' : '', box: `width: 20px; height: 20px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 12px; background: ${on ? '#6FA8DC' : t.soft}; color: #101C2C`, toggle: () => this.setState({ hidden: on ? [...s.hidden, name] : s.hidden.filter(x => x !== name), ev: 0 }) }; }),
+      noTasks: this.data.tasks.length === 0,
+      tasks: this.data.tasks.map(k => ({ title: k.title, date: k.date, mark: k.done ? '☑' : '☐', toggle: () => { k.done = !k.done; this.save(); }, style: `padding: 8px; border: 0; border-radius: 12px; background: ${t.soft}; color: ${t.text}; font: inherit; font-size: 13px; text-align: left; cursor: pointer; display: flex; justify-content: space-between; gap: 8px; text-decoration: ${k.done ? 'line-through' : 'none'}` })),
+      dayTitle: (s.day === 2 ? 'Today' : labels[s.day]) + ', ' + (23 + s.day) + ' Nov',
+      trackStyle: `flex: 1; position: relative; height: ${H * hours.length}px; border-left: 1px solid ${t.line}; background-image: repeating-linear-gradient(to bottom, ${t.line} 0, ${t.line} 1px, transparent 1px, transparent ${H}px)`,
+      isToday: s.day === 2 && nh >= start && nh <= start + 12, nowTop: Math.round((nh - start) * H),
+      cur: pe ? { title: pe[0], time: fmt(pe[1]) + ' – ' + fmt(pe[2]), cal: pe[3] } : { title: 'No event selected', time: 'Pick a day with events', cal: '' },
+      modeIcon: dark ? 'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4' : 'M21 13A9 9 0 1111 3a7 7 0 0010 10z',
+      toggleLabel: dark ? 'Switch to light mode' : 'Switch to dark mode', toggle: () => this.setState({ dark: !dark })
+    };
+  }
+}
+startScreen(Component, {"task":false,"dark":false});
+</script>
+</body>
+</html>

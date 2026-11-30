@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KounCard Mail — Sign in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700&family=Readex+Pro:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--font:'Fira Sans',system-ui,sans-serif}
+body{-webkit-font-smoothing:antialiased;margin:0}
+a{color:#2F6691}a:hover{color:#101C2C}
+</style>
+<link rel="stylesheet" href="extras.css">
+</head>
+<body>
+<div id="root"></div>
+<template id="screen">
+<div style="min-height: calc(100vh / var(--z)); width: 100%; box-sizing: border-box; padding: 16px; display: flex; flex-wrap: wrap; align-items: stretch; gap: 16px; font-family: var(--font); background: {{t.bg}}; color: {{t.text}}">
+
+  <!-- Brand panel -->
+  <section aria-label="KounCard Corporate Mail" style="position: relative; overflow: hidden; flex: 1 1 560px; min-height: 560px; box-sizing: border-box; padding: 32px 40px 24px; border-radius: 24px; background: #101C2C; border: 1px solid {{t.panelLine}}; color: #FFFFFF; display: flex; flex-direction: column">
+    <div aria-hidden="true" style="position: absolute; right: 0; top: 0; width: 160px; height: 160px; background: #6FA8DC; border-bottom-left-radius: 40px; clip-path: polygon(0 0, 0 100%, 100% 100%)"></div>
+    <div aria-hidden="true" style="position: absolute; right: 0; top: 0; width: 160px; height: 160px; background: {{t.bg}}; clip-path: polygon(0 0, 100% 0, 100% 100%)"></div>
+    <svg aria-hidden="true" width="640" height="640" viewBox="0 0 640 640" fill="none" stroke="#26384F" stroke-width="1" style="position: absolute; left: -240px; bottom: -330px"><circle cx="320" cy="320" r="319"></circle><circle cx="320" cy="320" r="239"></circle></svg>
+
+    <span style="position: relative; font-size: 13px; font-weight: 500; letter-spacing: 0.16em; color: #FFFFFF">CORPORATE MAIL</span>
+
+    <div style="position: relative; margin-top: auto; margin-bottom: auto; display: flex; flex-direction: column; align-items: flex-start">
+      <svg role="img" aria-label="KounCard logo" width="160" height="160" viewBox="0 0 64 64"><path d="M14 0 H46 L64 18 V50 A14 14 0 0 1 50 64 H14 A14 14 0 0 1 0 50 V14 A14 14 0 0 1 14 0 Z" fill="#FFFFFF"></path><path d="M46 0 V12 A6 6 0 0 0 52 18 H64 Z" fill="#6FA8DC"></path><g stroke="#101C2C" stroke-width="7" stroke-linecap="round" fill="none"><line x1="21" y1="18" x2="21" y2="46"></line><line x1="22" y1="33" x2="37" y2="20"></line><line x1="27" y1="30" x2="40" y2="46"></line></g></svg>
+      <span style="font-family: 'Readex Pro', sans-serif; margin-top: 24px; font-size: 64px; line-height: 70px; font-weight: 700; letter-spacing: -0.01em">KOUNCARD</span>
+      <div style="display: flex; align-items: center; gap: 10px; font-size: 20px; line-height: 40px; color: #9CC4E8">
+        <span>Mail</span>
+        <span aria-hidden="true" style="width: 80px; height: 2px; background: #9CC4E8"></span>
+        <span lang="ar" dir="rtl" style="font-weight: 500">كون كارد</span>
+      </div>
+    </div>
+
+    <span style="position: relative; font-size: 13px; color: #FFFFFF">mail.kouncard.com · Secured with FIDO2 / WebAuthn</span>
+  </section>
+
+  <!-- Form side -->
+  <main style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; padding: 10px 16px; box-sizing: border-box">
+    <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px">
+      <div role="group" aria-label="Theme" style="display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: {{t.seg}}">
+        <button type="button" onClick="{{setLight}}" aria-pressed="{{lightPressed}}" style="{{lightStyle}}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>Light</button>
+        <button type="button" onClick="{{setDark}}" aria-pressed="{{darkPressed}}" style="{{darkStyle}}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 1111 3a7 7 0 0010 10z"></path></svg>Dark</button>
+      </div>
+      <button type="button" style="height: 32px; padding: 0 10px; border-radius: 999px; border: 1px solid {{t.line}}; background: transparent; color: {{t.text}}; font: inherit; font-size: 13px; cursor: pointer">English · <span lang="ar">العربية</span></button>
+    </div>
+
+    <form style="width: 100%; max-width: 420px; margin: auto; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <h1 style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em">Sign in to your<br>mailbox</h1>
+        <p style="margin: 0; font-size: 14px; color: {{t.muted}}">Use your <strong style="color: {{t.text}}; font-weight: 600">@kouncard.com</strong> email address.</p>
+      </div>
+      <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px">
+        <label for="f-email" style="font-size: 13px; font-weight: 500">Email address</label>
+        <input id="f-email" type="email" placeholder="name@kouncard.com" style="height: 36px; box-sizing: border-box; padding: 0 10px; border-radius: 16px; border: 1.5px solid {{t.line}}; background: {{t.field}}; color: {{t.text}}; font: inherit; font-size: 14px">
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 13px"><label for="f-pw" style="font-weight: 600">Password</label><a href="#" style="color: {{t.link}}; text-decoration: none; font-weight: 500">Forgot password?</a></div>
+        <div style="position: relative">
+          <input id="f-pw" type="{{pwType}}" placeholder="Your password" style="width: 100%; height: 36px; box-sizing: border-box; padding: 0 32px 0 10px; border-radius: 16px; border: 1.5px solid {{t.focus}}; background: {{t.field}}; color: {{t.text}}; font: inherit; font-size: 14px">
+          <button type="button" aria-label="{{pwLabel}}" onClick="{{togglePw}}" style="position: absolute; right: 6px; top: 6px; width: 30px; height: 30px; border: 0; border-radius: 12px; background: transparent; color: {{t.muted}}; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+        </div>
+      </div>
+      <label style="min-height: 24px; display: flex; align-items: center; gap: 8px; font-size: 13px; color: {{t.muted}}; cursor: pointer"><input type="checkbox" style="width: 16px; height: 16px; margin: 0; accent-color: #6FA8DC">Keep me signed in</label>
+      <a href="inbox.html" style="margin-top: 8px; height: 40px; border-radius: 16px; background: {{t.btn}}; color: {{t.btnText}}; text-decoration: none; font-size: 14px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 8px">Sign in<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      <div style="display: flex; align-items: center; gap: 10px; font-size: 12px; color: {{t.muted}}"><span style="flex: 1; height: 1px; background: {{t.line}}"></span>or<span style="flex: 1; height: 1px; background: {{t.line}}"></span></div>
+      <button type="button" style="height: 36px; border-radius: 16px; border: 1.5px solid {{t.line}}; background: {{t.field}}; color: {{t.text}}; font: inherit; font-size: 14px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg>Sign in with a security key</button>
+    </form>
+
+    <span style="align-self: center; font-size: 12px; color: {{t.muted}}">© 2026 KounCard</span>
+  </main>
+</div>
+</template>
+<script src="app.js"></script>
+<script src="extras.js"></script>
+<script>
+ACTIONS['Forgot password?'] = () => dialog('Reset password', kcInput('Email address', 'email', '', 'email', 'name@kouncard.com'), [['Cancel'], ['Send reset link', 'primary']]);
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { dark: null, showPw: false }; }
+  renderVals() {
+    const s = this.state;
+    const dark = s.dark ?? this.props.dark ?? false;
+    const t = dark
+      ? { bg: '#0A121D', text: '#FFFFFF', muted: '#A9B4C7', field: '#19283C', line: '#26384F', focus: '#6FA8DC', link: '#9CC4E8', btn: '#6FA8DC', btnText: '#101C2C', seg: '#19283C', segOn: '#FFFFFF', segOnText: '#101C2C', panelLine: '#26384F' }
+      : { bg: '#EEF4FA', text: '#101C2C', muted: '#5B6475', field: '#FFFFFF', line: '#DCE5EF', focus: '#3D7FB5', link: '#2F6691', btn: '#101C2C', btnText: '#9CC4E8', seg: '#DCE5EF', segOn: '#101C2C', segOnText: '#FFFFFF', panelLine: '#101C2C' };
+    const seg = (on) => `height: 28px; padding: 0 10px; border: 0; border-radius: 999px; font: inherit; font-size: 13px; font-weight: ${on ? 500 : 400}; display: flex; align-items: center; gap: 8px; cursor: pointer; background: ${on ? t.segOn : 'transparent'}; color: ${on ? t.segOnText : t.muted}`;
+    return {
+      t,
+      pwType: s.showPw ? 'text' : 'password', pwLabel: s.showPw ? 'Hide password' : 'Show password',
+      togglePw: () => this.setState({ showPw: !s.showPw }),
+      lightStyle: seg(!dark), darkStyle: seg(dark),
+      lightPressed: dark ? 'false' : 'true', darkPressed: dark ? 'true' : 'false',
+      setLight: () => this.setState({ dark: false }), setDark: () => this.setState({ dark: true })
+    };
+  }
+}
+startScreen(Component, {"dark":false});
+</script>
+</body>
+</html>
